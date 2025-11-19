@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>World Clock</title>
+		<link rel="stylesheet" href="style.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<div class="app-shell">
+			<header class="top-bar">
+				<div class="brand">
+					<div class="brand-mark">WC</div>
+					<div class="brand-text">
+						<span class="brand-title">World Clock</span>
+						<span class="brand-subtitle">Simple, elegant global time</span>
+					</div>
+				</div>
+
+				<div class="top-actions">
+					<div class="local-time" id="localTime"></div>
+					<button class="icon-button" id="themeToggle" aria-label="Toggle theme">
+						<span class="icon-moon" id="themeIcon"></span>
+					</button>
+				</div>
+			</header>
+
+			<main class="layout">
+				<section class="controls-card">
+					<h1 class="headline">Global time at a glance</h1>
+					<p class="lead">
+						Tambahkan kota dari seluruh dunia, bandingkan zona waktu, dan lihat
+						perbedaan jam secara instan.
+					</p>
+
+					<form class="controls" id="addCityForm">
+						<label class="field">
+							<span class="field-label">Pilih zona waktu</span>
+							<div class="field-input-wrapper">
+								<span class="field-icon">🌍</span>
+								<select id="timezoneSelect" required></select>
+							</div>
+						</label>
+
+						<label class="field">
+							<span class="field-label">Nama tampilan (opsional)</span>
+							<div class="field-input-wrapper">
+								<span class="field-icon">🏷️</span>
+								<input
+									type="text"
+									id="cityLabel"
+									placeholder="Misal: Kantor Tokyo, Rumah, HQ"
+									maxlength="30"
+								/>
+							</div>
+						</label>
+
+						<div class="controls-row">
+							<button type="submit" class="primary-button">Tambah kota</button>
+							<button
+								type="button"
+								class="ghost-button"
+								id="resetClocks"
+							>
+								Reset daftar
+							</button>
+						</div>
+
+						<p class="hint">
+							Tip: klik kartu kota untuk menyorot, atau seret kartu untuk
+							mengurutkan ulang.
+						</p>
+					</form>
+				</section>
+
+				<section class="clocks-section">
+					<div class="clocks-header">
+						<h2>Zona waktu Anda</h2>
+						<div class="clocks-meta" id="clocksMeta"></div>
+					</div>
+
+					<div class="clocks-grid" id="clocksGrid"></div>
+
+					<template id="clockCardTemplate">
+						<article class="clock-card" draggable="true">
+							<header class="clock-card-header">
+								<div>
+									<div class="clock-city" data-role="city"></div>
+									<div class="clock-tz" data-role="timezone"></div>
+								</div>
+								<button
+									class="icon-button subtle"
+									type="button"
+									data-role="remove"
+									aria-label="Hapus kota"
+								>
+									✕
+								</button>
+							</header>
+
+							<div class="clock-main">
+								<div class="clock-time" data-role="time">00:00:00</div>
+								<div class="clock-ampm" data-role="ampm">AM</div>
+							</div>
+
+							<footer class="clock-footer">
+								<span class="clock-date" data-role="date"></span>
+								<span class="clock-offset" data-role="offset"></span>
+							</footer>
+						</article>
+					</template>
+
+					<div class="empty-state" id="emptyState">
+						<div class="empty-icon">🕒</div>
+						<p class="empty-title">Belum ada kota</p>
+						<p class="empty-text">
+							Tambahkan beberapa zona waktu favorit Anda dari panel sebelah kiri
+							untuk mulai membandingkan.
+						</p>
+					</div>
+				</section>
+			</main>
+
+			<footer class="app-footer">
+				<span>Data waktu berdasarkan perangkat Anda.</span>
+				<span class="bullet">•</span>
+				<span>Preferensi tersimpan otomatis di browser ini.</span>
+			</footer>
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>
+
